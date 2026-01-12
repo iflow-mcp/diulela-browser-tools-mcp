@@ -720,7 +720,7 @@ server.tool("runNextJSAudit", {}, async () => ({
               "max-image-preview": "large",
               "max-snippet": -1,
               "max-video-preview": -1,
-              googleBot: "index, follow"
+              googleBot: "index", "follow"
             },
             alternates: {
               types: {
@@ -893,7 +893,8 @@ server.tool("runNextJSAudit", {}, async () => ({
                   url: "https://ik.imagekit.io/dminhvu/assets/{post.slug}/thumbnail.png?tr=f-png",
                   width: 1024,
                   height: 576,
-                  alt: post.title
+                  alt: post.title,
+                  type: "image/png"
                 }
               ]
             },
@@ -959,7 +960,6 @@ server.tool("runNextJSAudit", {}, async () => ({
         A sitemap will be generated at public/sitemap.xml:
 
         public/sitemap.xml
-
         <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
         <url>
           <loc>https://dminhvu.com</loc>
@@ -1034,7 +1034,7 @@ server.tool("runNextJSAudit", {}, async () => ({
             <loc>https://dminhvu.com</loc>
             <lastmod>2024-01-11T02:03:09.613Z</lastmod>
             <changefreq>daily</changefreq>
-            <priority>0.7</priority>
+          <priority>0.7</priority>
           </url>
           <!-- other pages -->
         </urlset>
@@ -1443,14 +1443,15 @@ server.tool(
     const transport = new StdioServerTransport();
 
     // Ensure stdout is only used for JSON messages
-    const originalStdoutWrite = process.stdout.write.bind(process.stdout);
-    process.stdout.write = (chunk: any, encoding?: any, callback?: any) => {
-      // Only allow JSON messages to pass through
-      if (typeof chunk === "string" && !chunk.startsWith("{")) {
-        return true; // Silently skip non-JSON messages
-      }
-      return originalStdoutWrite(chunk, encoding, callback);
-    };
+    // Commented out for testing purposes
+    // const originalStdoutWrite = process.stdout.write.bind(process.stdout);
+    // process.stdout.write = (chunk: any, encoding?: any, callback?: any) => {
+    //   // Only allow JSON messages to pass through
+    //   if (typeof chunk === "string" && !chunk.startsWith("{")) {
+    //     return true; // Silently skip non-JSON messages
+    //   }
+    //   return originalStdoutWrite(chunk, encoding, callback);
+    // };
 
     await server.connect(transport);
   } catch (error) {
